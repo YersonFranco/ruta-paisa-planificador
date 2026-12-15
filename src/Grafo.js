@@ -98,6 +98,38 @@ class Grafo {
     }
     return criticas;
   }
+
+  rutaMasCorta(origen, destino, cerradas = new Set()) {
+    const bloqueadas = normalizarCerradas(cerradas);
+    if (!this.adyacencia.has(origen) || !this.adyacencia.has(destino)
+      || bloqueadas.has(origen) || bloqueadas.has(destino)) return null;
+    if (origen === destino) return { ruta: [origen], paradas: 0 };
+
+    const cola = [origen];
+    let frente = 0;
+    const visitados = new Set([origen]);
+    const padres = new Map([[origen, null]]);
+    while (frente < cola.length) {
+      const actual = cola[frente++];
+      for (const vecino of this.vecinos(actual)) {
+        if (bloqueadas.has(vecino) || visitados.has(vecino)) continue;
+        visitados.add(vecino);
+        padres.set(vecino, actual);
+        if (vecino === destino) {
+          const ruta = [];
+          let codigo = destino;
+          while (codigo !== null) {
+            ruta.push(codigo);
+            codigo = padres.get(codigo);
+          }
+          ruta.reverse();
+          return { ruta, paradas: ruta.length - 1 };
+        }
+        cola.push(vecino);
+      }
+    }
+    return null;
+  }
 }
 
 function claveArista(a, b) {

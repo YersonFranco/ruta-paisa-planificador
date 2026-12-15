@@ -82,3 +82,24 @@ El DFS recursivo marca cada código antes de explorar vecinos. El iterativo usa 
 Traza DFS recursiva desde Santo Domingo (29), primeros seis llamados: `29 → 27 → 25 → 30 → 20 → 10`; las llamadas quedan pendientes mientras se explora cada rama y vuelven al nodo anterior al terminarla.
 
 Al cerrar individualmente una estación, el análisis encontró articulaciones: Bello (20), Acevedo (25), Andalucía (27), Caribe (30), Universidad (35), Hospital (40), Estadio (56), Floresta (58), Industriales (65), Poblado (70) e Itagüí (80). Ejemplos: cerrar Caribe produce tres componentes (ramal Niquía/Bello, ramal K y resto); cerrar Floresta separa San Javier; cerrar Itagüí separa La Estrella. `dfs` y `componentes` cuestan O(V+E); probar el cierre de cada estación reutilizando componentes cuesta O(V(V+E)), aceptable para las 20 estaciones de este piloto.
+
+## MiniReto 7 — BFS y camino con menos paradas
+
+`rutaMasCorta(origen,destino,cerradas)` usa una cola con índice de frente, `Set` de visitados y `Map` de padres. Marca cada estación al encolarla y reconstruye desde el destino hacia el origen. En el grafo sin pesos obtiene el menor número de conexiones: O(V+E) tiempo y O(V) memoria.
+
+Traza BFS desde Niquía (capas hasta descubrir San Javier):
+
+```text
+Nivel 0: [10]
+Nivel 1: [20]
+Nivel 2: [30]
+Nivel 3: [35, 25]
+Nivel 4: [40, 27]
+Nivel 5: [45, 56, 29]
+Nivel 6: [50, 54, 58, 65]
+Nivel 7: [60, 52, 59, 70]  ← se descubre 59
+```
+
+Niquía→San Javier por BFS: `10-20-30-35-40-56-58-59` (7 paradas, usando tranvía). El DFS siguiendo primero vecinos en orden encontró `10-20-30-35-40-45-50-60-65-56-58-59` (11 paradas); DFS encuentra un camino, no garantiza que sea mínimo.
+
+Santo Domingo→Poblado: `29-27-25-30-35-40-56-65-70` (8). Cerrando Estadio (56): `29-27-25-30-35-40-45-50-60-65-70` (10). Niquía→San Javier con 56 cerrada resulta inalcanzable. La ruta de La Estrella a Floresta tiene cinco paradas (`90-80-70-65-56-58`). También se manejan origen igual a destino (cero paradas), código inexistente y estaciones cerradas.

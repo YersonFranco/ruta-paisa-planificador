@@ -1,0 +1,14 @@
+const assert = require('node:assert/strict');
+const { crearRed } = require('../src/red');
+const grafo = crearRed();
+const aSanJavier = grafo.rutaMasCorta(10, 59);
+assert.equal(aSanJavier.paradas, 7);
+assert.deepEqual(aSanJavier.ruta, [10, 20, 30, 35, 40, 56, 58, 59]);
+assert.deepEqual(grafo.rutaMasCorta(29, 70), { ruta: [29, 27, 25, 30, 35, 40, 56, 65, 70], paradas: 8 });
+assert.equal(grafo.rutaMasCorta(29, 70, [56]).paradas, 10);
+assert.equal(grafo.rutaMasCorta(10, 59, [56]), null);
+assert.deepEqual(grafo.rutaMasCorta(40, 40), { ruta: [40], paradas: 0 });
+assert.equal(grafo.rutaMasCorta(999, 40), null);
+assert.equal(grafo.rutaMasCorta(29, 999), null);
+assert.equal(grafo.rutaMasCorta(56, 40, [56]), null);
+console.log('MiniReto 7: BFS, rutas mínimas, Estadio cerrado y casos borde: OK');
