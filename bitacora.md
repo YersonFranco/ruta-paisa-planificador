@@ -133,3 +133,20 @@ Santo Domingo→Poblado: `29-27-25-30-35-40-56-65-70` (8). Cerrando Estadio (56)
 `crearValidaciones()` produce de forma repetible 50.000 validaciones de las 20 estaciones. `estacionesMasUsadas` cuenta con Map y ordena las s estaciones distintas: O(n+s log s) tiempo y O(s) memoria. Esta ejecución dio Niquía 2.563, Suramericana 2.562 y Santo Domingo 2.556. Si solo se necesitan las tres primeras, selección parcial reduce el ordenamiento a O(s·3), conservando el conteo O(n); con solo 20 estaciones ambas opciones son pequeñas.
 
 **Autoevaluación técnica:** la ventana identifica correctamente «consecutivos»; el Map responde al conteo por estación; los casos k inválido y k mayor que n tienen salida definida. **Evaluación de compañero/pistas:** pendiente del simulacro presencial; no se presenta como ya realizada. En la entrevista real, registrar si se necesitó alguna pista y una oportunidad de mejora al terminar la ronda.
+
+## MiniReto 11 — Mantenimiento sin ciclos
+
+Las aristas van del requisito a la tarea que lo necesita. El plan original:
+
+```text
+T1 → T2 → T4 → T5
+          ↑   │
+          T3 ←┘
+          T4 → T6
+```
+
+El ciclo detectado es `T3 → T4 → T5 → T3`: actualizar señalización requiere sensores; probar requiere actualizar; instalar sensores requería haber probado. DFS usa estados 0 (sin visitar), 1 (en proceso) y 2 (terminada); al encontrar una arista hacia una tarea en proceso reconstruye el ciclo desde la pila.
+
+Corrección propuesta: los sensores se pueden instalar después del cambio de rieles, así que se cambia `T5 requiere T4` por `T5 requiere T2`. El grafo corregido ya no tiene ciclos y un orden válido es `T1, T2, T5, T3, T4, T6`. Cada tarea aparece después de todos sus requisitos. Detección y orden topológico cuestan O(V+E) tiempo y O(V) memoria.
+
+`node src/planificador.js --mantenimiento` imprime diagnóstico, corrección y orden válido.

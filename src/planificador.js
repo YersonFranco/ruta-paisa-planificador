@@ -61,6 +61,10 @@ function formatearPlan(resultado) {
 }
 
 function ejecutar(argv = process.argv.slice(2)) {
+  if (argv[0] === '--mantenimiento') {
+    require('./retos/mantenimiento').reporteMantenimiento();
+    return 0;
+  }
   const argumentos = [...argv];
   const marcador = argumentos.indexOf('--cerradas');
   let cerradas = [];
