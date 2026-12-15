@@ -41,6 +41,50 @@ class ArbolBusqueda {
     }
     return { estacion: null, comparaciones };
   }
+
+  inorden(callback) {
+    const recorrer = (nodo) => {
+      if (nodo === null) return;
+      recorrer(nodo.izquierdo);
+      callback(nodo.estacion);
+      recorrer(nodo.derecho);
+    };
+    recorrer(this.raiz);
+  }
+
+  preorden(callback) {
+    const recorrer = (nodo) => {
+      if (nodo === null) return;
+      callback(nodo.estacion);
+      recorrer(nodo.izquierdo);
+      recorrer(nodo.derecho);
+    };
+    recorrer(this.raiz);
+  }
+
+  postorden(callback) {
+    const recorrer = (nodo) => {
+      if (nodo === null) return;
+      recorrer(nodo.izquierdo);
+      recorrer(nodo.derecho);
+      callback(nodo.estacion);
+    };
+    recorrer(this.raiz);
+  }
+
+  altura() {
+    const medir = (nodo) => nodo === null ? 0 : 1 + Math.max(medir(nodo.izquierdo), medir(nodo.derecho));
+    return medir(this.raiz);
+  }
+
+  contarHojas() {
+    const contar = (nodo) => {
+      if (nodo === null) return 0;
+      if (nodo.izquierdo === null && nodo.derecho === null) return 1;
+      return contar(nodo.izquierdo) + contar(nodo.derecho);
+    };
+    return contar(this.raiz);
+  }
 }
 
 module.exports = { NodoBinario, ArbolBusqueda };

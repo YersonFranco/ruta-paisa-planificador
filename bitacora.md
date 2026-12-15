@@ -43,3 +43,13 @@ Contadores recursivos: 29 nodos (raíz, tres líneas, 22 apariciones de estacion
 ```
 
 Las búsquedas del criterio: San Antonio (50) está en la raíz y requiere 1 comparación; San Javier (59), a profundidad 7, requiere 7; Niquía (10), 4; código inexistente 33 requiere 4 comparaciones (50, 30, 40, 35). Los códigos únicos permiten BST sin ramas de igualdad. `pruebas/arbolBusqueda.js` comprueba inserción, estructura, profundidad y política de duplicados.
+
+## MiniReto 3 — Recorridos del índice
+
+Predicción registrada antes de ejecutar, para el BST del dibujo:
+
+- **Inorden** (tableros ordenados): `10, 20, 25, 27, 29, 30, 35, 40, 45, 50, 52, 54, 56, 58, 59, 60, 65, 70, 80, 90`.
+- **Preorden** (exportar/reconstruir): `50, 30, 20, 10, 25, 27, 29, 40, 35, 45, 70, 60, 52, 56, 54, 58, 59, 65, 80, 90`.
+- **Postorden** (procesar/liberar hijos antes que padres): `10, 29, 27, 25, 20, 35, 45, 40, 30, 54, 59, 58, 56, 52, 65, 60, 90, 80, 70, 50`.
+
+Los tres recorridos son recursivos y aceptan callback. Insertar de nuevo el preorden reconstruye la misma firma estructural del BST original. El postorden visita los 20 nodos y el índice tiene ocho hojas. La altura real es de 7 niveles; para 20 nodos la mínima teórica es `ceil(log2(21)) = 5` niveles. Cada recorrido cuesta O(n).
