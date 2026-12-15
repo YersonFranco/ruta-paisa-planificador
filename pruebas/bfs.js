@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const { crearRed } = require('../src/red');
+const { crearRed } = require('../src/dominio/red');
 const grafo = crearRed();
 const aSanJavier = grafo.rutaMasCorta(10, 59);
 assert.equal(aSanJavier.paradas, 7);

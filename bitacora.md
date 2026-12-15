@@ -150,3 +150,26 @@ El ciclo detectado es `T3 → T4 → T5 → T3`: actualizar señalización requi
 Corrección propuesta: los sensores se pueden instalar después del cambio de rieles, así que se cambia `T5 requiere T4` por `T5 requiere T2`. El grafo corregido ya no tiene ciclos y un orden válido es `T1, T2, T5, T3, T4, T6`. Cada tarea aparece después de todos sus requisitos. Detección y orden topológico cuestan O(V+E) tiempo y O(V) memoria.
 
 `node src/planificador.js --mantenimiento` imprime diagnóstico, corrección y orden válido.
+
+## MiniReto 12 — Integración y lanzamiento v1.0
+
+El repositorio queda organizado en `src/estructuras/`, `src/dominio/` y `src/retos/`. El BFS usa una cola FIFO propia; el planificador integra validación con BST, ruta con nombres/líneas/transbordos/cierres, listado inorden, rangos, estaciones críticas y diagnóstico del mantenimiento. `pruebas/todo.js` recorre casos normales y borde de esas cinco consultas, las estructuras, los dos retos de entrevista y el balanceo con pila; cada caso informa `OK` o `FALLA`.
+
+La tabla de decisiones técnicas y los comandos están en README. El guion de cinco minutos está en `sustentacion.md`, con dos demostraciones, una decisión argumentada y una mejora futura. La presentación ante el grupo y la evaluación de compañeros se completan en vivo; la bitácora no atribuye evaluaciones que aún no se han recibido.
+
+### Resumen de los 12 MiniRetos
+
+1. Árbol general de la red y servicios, recursión, hojas y altura.
+2. BST con las 20 estaciones, inserción en el orden dado, búsquedas contadas y duplicados ignorados.
+3. Inorden, preorden, postorden, reconstrucción idéntica, altura y hojas.
+4. Mínimo, máximo, rango podado y medición del BST degenerado.
+5. Grafo no dirigido de las líneas A/B/K/T, transbordos y elección de lista de adyacencia.
+6. DFS recursivo/iterativo, componentes, cierre de Estadio y articulaciones.
+7. BFS, reconstrucción del camino mínimo, cierres y casos borde.
+8. Planificador v0.2 integrado con códigos, nombres, líneas y transbordos.
+9. Detección de cobros duplicados con Set y cálculo de $6.000 a corregir.
+10. Ventana pico de cinco minutos y top tres de estaciones mediante Map.
+11. Ciclo de mantenimiento detectado por DFS, corregido y ordenado topológicamente.
+12. Integración v1.0, pruebas `OK/FALLA`, documentación y guion de sustentación.
+
+**Reflexión:** la señal más útil fue traducir palabras del problema a estructuras antes de programar: «ruta más corta» llevó a BFS; «repetido» a Set; «consecutivos» a ventana deslizante; «dependencias» a grafo dirigido y detección de ciclos. La explicación de complejidad ayudó a comparar soluciones y a reconocer cuándo el BST pierde su ventaja.

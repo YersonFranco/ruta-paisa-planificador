@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const { crearRed } = require('../src/red');
+const { crearRed } = require('../src/dominio/red');
 const grafo = crearRed();
 assert.equal(grafo.numeroEstaciones(), 20);
 assert.equal(grafo.numeroConexiones(), 21);

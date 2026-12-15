@@ -1,3 +1,5 @@
+const { Cola } = require('./Cola');
+
 class Grafo {
   constructor() {
     this.adyacencia = new Map();
@@ -105,12 +107,12 @@ class Grafo {
       || bloqueadas.has(origen) || bloqueadas.has(destino)) return null;
     if (origen === destino) return { ruta: [origen], paradas: 0 };
 
-    const cola = [origen];
-    let frente = 0;
+    const cola = new Cola();
+    cola.encolar(origen);
     const visitados = new Set([origen]);
     const padres = new Map([[origen, null]]);
-    while (frente < cola.length) {
-      const actual = cola[frente++];
+    while (!cola.estaVacia()) {
+      const actual = cola.desencolar();
       for (const vecino of this.vecinos(actual)) {
         if (bloqueadas.has(vecino) || visitados.has(vecino)) continue;
         visitados.add(vecino);
@@ -125,7 +127,7 @@ class Grafo {
           ruta.reverse();
           return { ruta, paradas: ruta.length - 1 };
         }
-        cola.push(vecino);
+        cola.encolar(vecino);
       }
     }
     return null;

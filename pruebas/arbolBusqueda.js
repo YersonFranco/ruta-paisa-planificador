@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
-const { ArbolBusqueda } = require('../src/ArbolBusqueda');
-const { estacionesPorInsercion } = require('../src/ordenInsercion');
+const { ArbolBusqueda } = require('../src/estructuras/ArbolBusqueda');
+const { estacionesPorInsercion } = require('../src/dominio/ordenInsercion');
 
 const arbol = new ArbolBusqueda();
 for (const estacion of estacionesPorInsercion) assert.equal(arbol.insertar(estacion.codigo, estacion), true);

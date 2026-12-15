@@ -1,4 +1,4 @@
-const { NodoArbol } = require('./NodoArbol');
+const { NodoArbol } = require('../estructuras/NodoArbol');
 const { lineas } = require('./estaciones');
 
 function crearJerarquiaRed() {

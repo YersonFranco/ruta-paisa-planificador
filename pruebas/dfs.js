@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict');
-const { crearRed } = require('../src/red');
+const { crearRed } = require('../src/dominio/red');
 const grafo = crearRed();
 const recursivo = grafo.dfs(29);
 const iterativo = grafo.dfsIterativo(29);

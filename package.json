@@ -1,0 +1,15 @@
+{
+  "name": "ruta-paisa-planificador",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Planificador educativo de rutas con árboles y grafos en JavaScript",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node pruebas/todo.js",
+    "ruta": "node src/planificador.js 10 59",
+    "mantenimiento": "node src/planificador.js --mantenimiento"
+  }
+}

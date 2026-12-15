@@ -1,4 +1,4 @@
-const { estaciones } = require('../estaciones');
+const { estaciones } = require('../dominio/estaciones');
 
 function horaPico(porMinuto, k) {
   if (!Number.isInteger(k) || k <= 0) throw new RangeError('k debe ser un entero positivo.');

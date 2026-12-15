@@ -1,4 +1,4 @@
-const { ArbolBusqueda } = require('./ArbolBusqueda');
+const { ArbolBusqueda } = require('../estructuras/ArbolBusqueda');
 const { estacionesPorInsercion } = require('./ordenInsercion');
 
 function construirIndice(estaciones = estacionesPorInsercion) {

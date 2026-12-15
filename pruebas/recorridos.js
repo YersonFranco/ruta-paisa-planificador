@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
-const { ArbolBusqueda } = require('../src/ArbolBusqueda');
-const { estacionesPorInsercion } = require('../src/ordenInsercion');
+const { ArbolBusqueda } = require('../src/estructuras/ArbolBusqueda');
+const { estacionesPorInsercion } = require('../src/dominio/ordenInsercion');
 
 function construir(estaciones) {
   const arbol = new ArbolBusqueda();

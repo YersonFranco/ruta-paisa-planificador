@@ -1,4 +1,4 @@
-const { Grafo } = require('./Grafo');
+const { Grafo } = require('../estructuras/Grafo');
 const { lineas, estaciones } = require('./estaciones');
 
 function crearRed() {

@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
-const { construirIndice } = require('../src/indice');
-const { estacionesPorInsercion } = require('../src/ordenInsercion');
+const { construirIndice } = require('../src/dominio/indice');
+const { estacionesPorInsercion } = require('../src/dominio/ordenInsercion');
 const indice = construirIndice();
 assert.equal(indice.minimo().nombre, 'Niquía');
 assert.equal(indice.maximo().nombre, 'La Estrella');
