@@ -1,0 +1,10 @@
+const assert = require('node:assert/strict');
+const { validacionesDuplicadas, montoACorregir, ejemploPDF } = require('../src/retos/duplicados');
+assert.deepEqual(validacionesDuplicadas(ejemploPDF), [ejemploPDF[2], ejemploPDF[6]]);
+assert.equal(montoACorregir(ejemploPDF), 6000);
+assert.equal(validacionesDuplicadas(ejemploPDF).some((registro) => registro.tarjeta === 'T-205'), false);
+assert.deepEqual(validacionesDuplicadas([]), []);
+const triple = [...ejemploPDF.slice(0, 3), { ...ejemploPDF[0] }];
+assert.equal(validacionesDuplicadas(triple).length, 2);
+assert.equal(montoACorregir(triple), 6000);
+console.log('MiniReto 9: duplicados por tarjeta/estación/minuto y monto $6.000: OK');

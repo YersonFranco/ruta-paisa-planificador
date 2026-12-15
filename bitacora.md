@@ -117,3 +117,11 @@ Santo Domingo→Poblado: `29-27-25-30-35-40-56-65-70` (8). Cerrando Estadio (56)
 | Pila | Implementación iterativa de DFS | Apilar/desapilar O(1) amortizado |
 | Set | Evitar revisitas y aplicar cierres | Existencia O(1) promedio |
 | Map | Reconstruir ruta desde padres | Consulta O(1) promedio |
+
+## MiniReto 9 — Simulacro: validaciones duplicadas
+
+**Protocolo hablado para el reto:** (1) repetir: detectar cobros repetidos para misma tarjeta/estación/minuto; (2) preguntar tamaño máximo y si el valor repetido se devuelve por evento; (3) cubrir vacío, únicos, repetido exacto y misma tarjeta en minutos distintos; (4) fuerza bruta compara cada pareja, O(n²); (5) optimizar con `Set` sobre clave compuesta, O(n) esperado; (6) recorrer una vez y registrar una aparición posterior como duplicada; (7) con la muestra salen los registros 3 y 7; (8) tiempo O(n), memoria O(n).
+
+`validacionesDuplicadas` usa `JSON.stringify([tarjeta,estacion,hora])` para evitar colisiones entre campos y devuelve cada ocurrencia cobrada de más. `montoACorregir` suma los valores de esas ocurrencias. La muestra detecta dos registros: T-101/50/07:02 y T-330/56/07:05; corrige $6.000. T-205 en 30 a 07:02 y 07:09 no se considera duplicado.
+
+**Autoevaluación del artefacto:** comprensión 5/5 (la clave incluye los tres campos), diseño 5/5 (Set), corrección 5/5 (muestra y casos triples), complejidad 5/5 (O(n) esperado), comunicación 4/5 (la explicación está escrita y falta practicarla en voz alta). **Evaluación de compañero:** pendiente para el simulacro presencial; no se inventa una calificación. Fortaleza a observar: explicar por qué la hora forma parte de la clave. Oportunidad: preguntar las restricciones antes de codificar.
