@@ -1,0 +1,15 @@
+const assert = require('node:assert/strict');
+const { crearRed } = require('../src/red');
+const grafo = crearRed();
+assert.equal(grafo.numeroEstaciones(), 20);
+assert.equal(grafo.numeroConexiones(), 21);
+assert.deepEqual(grafo.transbordos(), [30, 40, 50, 56, 65]);
+assert.deepEqual(grafo.vecinos(40), [35, 45, 56]);
+assert.deepEqual(grafo.vecinos(56), [54, 58, 40, 65]);
+assert.deepEqual(grafo.lineaEntre(40, 56), ['T']);
+assert.deepEqual(grafo.lineaEntre(40, 35), ['A']);
+const antes = grafo.numeroConexiones();
+grafo.conectar(40, 56, 'T');
+assert.equal(grafo.numeroConexiones(), antes);
+assert.equal(grafo.grado(999), 0);
+console.log('MiniReto 5: grafo no dirigido, 20 estaciones, 21 conexiones y transbordos: OK');

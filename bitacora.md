@@ -59,3 +59,18 @@ Los tres recorridos son recursivos y aceptan callback. Insertar de nuevo el preo
 `minimo` y `maximo` siguen los enlaces extremos del BST. `rango(desde,hasta)` hace recorrido en orden y poda el subárbol izquierdo si el código actual ya es menor/igual al límite inferior, y el derecho si ya supera el límite superior. La zona norte `rango(10,30)` devuelve códigos `10,20,25,27,29,30` en orden.
 
 El mínimo es Niquía (10) y el máximo La Estrella (90). Al insertar los mismos 20 registros por código ascendente, cada nodo se agrega como hijo derecho: altura 20 niveles; buscar San Javier (59) requiere 15 comparaciones y La Estrella (90), 20. El árbol se comporta como una lista enlazada, por lo que buscar e insertar pasan de O(log n) promedio en un árbol razonablemente equilibrado a O(n); cargarlo cuesta O(n²). Un BST simple no garantiza balance por sí solo. `node src/indice.js` muestra el reporte y `pruebas/consultasIndice.js` comprueba resultados y casos borde.
+
+## MiniReto 5 — Grafo de la red
+
+`Grafo` usa `Map<codigo, Set<vecino>>`, crea cada conexión en ambos sentidos, evita vecinos duplicados y conserva la línea de cada arista. `red.js` construye cada tramo entre estaciones consecutivas de A, B, K y T. Resultado: 20 estaciones únicas, 21 conexiones no dirigidas y 42 referencias de vecinos; transbordos por grado > 2: Caribe (30), Hospital (40), San Antonio (50), Estadio (56) e Industriales (65).
+
+La adyacencia sigue estas cadenas, incluidas las conexiones del tranvía:
+
+```text
+A: 10—20—30—35—40—45—50—60—65—70—80—90
+B: 50—52—54—56—58—59
+K: 30—25—27—29
+T: 40—56—65
+```
+
+Una matriz de 20×20 usaría 400 celdas y ofrecería consulta de arista O(1); la lista almacena 42 referencias (más los 20 mapas) y explorar vecinos cuesta proporcional al grado, lo que conviene para una red pequeña y dispersa. `pruebas/grafo.js` verifica simetría, conteo, transbordos y deduplicación.
