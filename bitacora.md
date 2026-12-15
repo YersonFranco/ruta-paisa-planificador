@@ -125,3 +125,11 @@ Santo Domingo→Poblado: `29-27-25-30-35-40-56-65-70` (8). Cerrando Estadio (56)
 `validacionesDuplicadas` usa `JSON.stringify([tarjeta,estacion,hora])` para evitar colisiones entre campos y devuelve cada ocurrencia cobrada de más. `montoACorregir` suma los valores de esas ocurrencias. La muestra detecta dos registros: T-101/50/07:02 y T-330/56/07:05; corrige $6.000. T-205 en 30 a 07:02 y 07:09 no se considera duplicado.
 
 **Autoevaluación del artefacto:** comprensión 5/5 (la clave incluye los tres campos), diseño 5/5 (Set), corrección 5/5 (muestra y casos triples), complejidad 5/5 (O(n) esperado), comunicación 4/5 (la explicación está escrita y falta practicarla en voz alta). **Evaluación de compañero:** pendiente para el simulacro presencial; no se inventa una calificación. Fortaleza a observar: explicar por qué la hora forma parte de la clave. Oportunidad: preguntar las restricciones antes de codificar.
+
+## MiniReto 10 — Demanda y estaciones más usadas
+
+`horaPico(porMinuto,k)` suma la primera ventana y actualiza en O(1) por movimiento, recorriendo el arreglo una sola vez. Para k=5 devuelve inicio 6:14 y 1.630 validaciones. Empates conservan la primera ventana. Tiempo O(n), memoria O(1).
+
+`crearValidaciones()` produce de forma repetible 50.000 validaciones de las 20 estaciones. `estacionesMasUsadas` cuenta con Map y ordena las s estaciones distintas: O(n+s log s) tiempo y O(s) memoria. Esta ejecución dio Niquía 2.563, Suramericana 2.562 y Santo Domingo 2.556. Si solo se necesitan las tres primeras, selección parcial reduce el ordenamiento a O(s·3), conservando el conteo O(n); con solo 20 estaciones ambas opciones son pequeñas.
+
+**Autoevaluación técnica:** la ventana identifica correctamente «consecutivos»; el Map responde al conteo por estación; los casos k inválido y k mayor que n tienen salida definida. **Evaluación de compañero/pistas:** pendiente del simulacro presencial; no se presenta como ya realizada. En la entrevista real, registrar si se necesitó alguna pista y una oportunidad de mejora al terminar la ronda.

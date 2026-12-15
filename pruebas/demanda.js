@@ -1,0 +1,15 @@
+const assert = require('node:assert/strict');
+const { horaPico, estacionesMasUsadas, crearValidaciones, porMinuto } = require('../src/retos/demanda');
+assert.deepEqual(horaPico(porMinuto, 5), { indiceInicio: 14, inicio: '6:14', total: 1630 });
+assert.deepEqual(horaPico([4, 1, 3], 2), { indiceInicio: 0, inicio: '6:00', total: 5 });
+assert.equal(horaPico([3, 2], 3), null);
+assert.equal(horaPico([], 1), null);
+assert.throws(() => horaPico(porMinuto, 0), RangeError);
+const registros = crearValidaciones(50_000);
+assert.equal(registros.length, 50_000);
+const top = estacionesMasUsadas(registros, 3);
+assert.equal(top.length, 3);
+assert.ok(top[0].validaciones >= top[1].validaciones && top[1].validaciones >= top[2].validaciones);
+assert.deepEqual(top, estacionesMasUsadas(registros, 3));
+assert.equal(estacionesMasUsadas([], 3).length, 0);
+console.log('MiniReto 10: ventana máxima 6:14/$1.630, 50.000 validaciones y Top 3: OK');
