@@ -1,0 +1,14 @@
+const assert = require('node:assert/strict');
+const { crearRed } = require('../src/red');
+const grafo = crearRed();
+const recursivo = grafo.dfs(29);
+const iterativo = grafo.dfsIterativo(29);
+assert.equal(recursivo.size, 20);
+assert.deepEqual([...iterativo].sort((a, b) => a - b), [...recursivo].sort((a, b) => a - b));
+assert.deepEqual([...recursivo].slice(0, 6), [29, 27, 25, 30, 20, 10]);
+const componentesConEstadioCerrado = grafo.componentes([56]).map((grupo) => [...grupo].sort((a, b) => a - b));
+assert.equal(componentesConEstadioCerrado.length, 2);
+assert.deepEqual(componentesConEstadioCerrado.find((grupo) => grupo.length === 2), [58, 59]);
+assert.deepEqual(grafo.estacionesCriticas().map((dato) => dato.codigo), [20, 25, 27, 30, 35, 40, 56, 58, 65, 70, 80]);
+assert.equal(grafo.dfs(56, new Set([56])).size, 0);
+console.log('MiniReto 6: DFS recursivo/iterativo, componentes, cierres y estaciones críticas: OK');

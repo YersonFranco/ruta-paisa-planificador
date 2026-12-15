@@ -47,10 +47,65 @@ class Grafo {
   lineaEntre(a, b) {
     return [...(this.lineasArista.get(claveArista(a, b)) ?? [])];
   }
+
+  dfs(inicio, cerradas = new Set()) {
+    const bloqueadas = normalizarCerradas(cerradas);
+    const visitados = new Set();
+    if (bloqueadas.has(inicio) || !this.adyacencia.has(inicio)) return visitados;
+    const recorrer = (codigo) => {
+      if (visitados.has(codigo) || bloqueadas.has(codigo)) return;
+      visitados.add(codigo);
+      for (const vecino of this.vecinos(codigo)) recorrer(vecino);
+    };
+    recorrer(inicio);
+    return visitados;
+  }
+
+  dfsIterativo(inicio, cerradas = new Set()) {
+    const bloqueadas = normalizarCerradas(cerradas);
+    const visitados = new Set();
+    if (bloqueadas.has(inicio) || !this.adyacencia.has(inicio)) return visitados;
+    const pila = [inicio];
+    while (pila.length > 0) {
+      const codigo = pila.pop();
+      if (visitados.has(codigo) || bloqueadas.has(codigo)) continue;
+      visitados.add(codigo);
+      const vecinos = this.vecinos(codigo);
+      for (let indice = vecinos.length - 1; indice >= 0; indice -= 1) pila.push(vecinos[indice]);
+    }
+    return visitados;
+  }
+
+  componentes(cerradas = new Set()) {
+    const bloqueadas = normalizarCerradas(cerradas);
+    const visitados = new Set(bloqueadas);
+    const grupos = [];
+    for (const codigo of this.adyacencia.keys()) {
+      if (visitados.has(codigo)) continue;
+      const grupo = this.dfs(codigo, bloqueadas);
+      grupos.push(grupo);
+      for (const miembro of grupo) visitados.add(miembro);
+    }
+    return grupos;
+  }
+
+  estacionesCriticas() {
+    const cantidadBase = this.componentes().length;
+    const criticas = [];
+    for (const codigo of this.adyacencia.keys()) {
+      const grupos = this.componentes(new Set([codigo]));
+      if (grupos.length > cantidadBase) criticas.push({ codigo, componentes: grupos });
+    }
+    return criticas;
+  }
 }
 
 function claveArista(a, b) {
   return a < b ? `${a}|${b}` : `${b}|${a}`;
+}
+
+function normalizarCerradas(cerradas) {
+  return cerradas instanceof Set ? cerradas : new Set(cerradas ?? []);
 }
 
 module.exports = { Grafo, claveArista };

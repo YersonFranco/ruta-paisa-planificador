@@ -74,3 +74,11 @@ T: 40—56—65
 ```
 
 Una matriz de 20×20 usaría 400 celdas y ofrecería consulta de arista O(1); la lista almacena 42 referencias (más los 20 mapas) y explorar vecinos cuesta proporcional al grado, lo que conviene para una red pequeña y dispersa. `pruebas/grafo.js` verifica simetría, conteo, transbordos y deduplicación.
+
+## MiniReto 6 — DFS, cierres y estaciones críticas
+
+El DFS recursivo marca cada código antes de explorar vecinos. El iterativo usa una pila explícita y los mismos códigos visitados; ambos alcanzan las 20 estaciones en la red abierta. Con Estadio (56) cerrada aparecen dos componentes: la principal de 17 estaciones y `[58,59]` (Floresta y San Javier), que queda aislada.
+
+Traza DFS recursiva desde Santo Domingo (29), primeros seis llamados: `29 → 27 → 25 → 30 → 20 → 10`; las llamadas quedan pendientes mientras se explora cada rama y vuelven al nodo anterior al terminarla.
+
+Al cerrar individualmente una estación, el análisis encontró articulaciones: Bello (20), Acevedo (25), Andalucía (27), Caribe (30), Universidad (35), Hospital (40), Estadio (56), Floresta (58), Industriales (65), Poblado (70) e Itagüí (80). Ejemplos: cerrar Caribe produce tres componentes (ramal Niquía/Bello, ramal K y resto); cerrar Floresta separa San Javier; cerrar Itagüí separa La Estrella. `dfs` y `componentes` cuestan O(V+E); probar el cierre de cada estación reutilizando componentes cuesta O(V(V+E)), aceptable para las 20 estaciones de este piloto.
