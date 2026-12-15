@@ -1,0 +1,15 @@
+const assert = require('node:assert/strict');
+const { construirIndice } = require('../src/indice');
+const { estacionesPorInsercion } = require('../src/ordenInsercion');
+const indice = construirIndice();
+assert.equal(indice.minimo().nombre, 'Niquía');
+assert.equal(indice.maximo().nombre, 'La Estrella');
+assert.deepEqual(indice.rango(10, 30).map((estacion) => estacion.codigo), [10, 20, 25, 27, 29, 30]);
+assert.deepEqual(indice.rango(31, 34), []);
+assert.deepEqual(indice.rango(40, 30), []);
+const degenerado = construirIndice([...estacionesPorInsercion].sort((a, b) => a.codigo - b.codigo));
+assert.equal(degenerado.altura(), 20);
+assert.equal(degenerado.buscar(59).comparaciones, 15);
+assert.equal(degenerado.buscar(90).comparaciones, 20);
+assert.equal(construirIndice([]).minimo(), null);
+console.log('MiniReto 4: mínimo, máximo, rango podado y degeneración (altura 20): OK');

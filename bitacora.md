@@ -53,3 +53,9 @@ Predicción registrada antes de ejecutar, para el BST del dibujo:
 - **Postorden** (procesar/liberar hijos antes que padres): `10, 29, 27, 25, 20, 35, 45, 40, 30, 54, 59, 58, 56, 52, 65, 60, 90, 80, 70, 50`.
 
 Los tres recorridos son recursivos y aceptan callback. Insertar de nuevo el preorden reconstruye la misma firma estructural del BST original. El postorden visita los 20 nodos y el índice tiene ocho hojas. La altura real es de 7 niveles; para 20 nodos la mínima teórica es `ceil(log2(21)) = 5` niveles. Cada recorrido cuesta O(n).
+
+## MiniReto 4 — Índice consultable v0.1
+
+`minimo` y `maximo` siguen los enlaces extremos del BST. `rango(desde,hasta)` hace recorrido en orden y poda el subárbol izquierdo si el código actual ya es menor/igual al límite inferior, y el derecho si ya supera el límite superior. La zona norte `rango(10,30)` devuelve códigos `10,20,25,27,29,30` en orden.
+
+El mínimo es Niquía (10) y el máximo La Estrella (90). Al insertar los mismos 20 registros por código ascendente, cada nodo se agrega como hijo derecho: altura 20 niveles; buscar San Javier (59) requiere 15 comparaciones y La Estrella (90), 20. El árbol se comporta como una lista enlazada, por lo que buscar e insertar pasan de O(log n) promedio en un árbol razonablemente equilibrado a O(n); cargarlo cuesta O(n²). Un BST simple no garantiza balance por sí solo. `node src/indice.js` muestra el reporte y `pruebas/consultasIndice.js` comprueba resultados y casos borde.

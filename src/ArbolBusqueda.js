@@ -85,6 +85,32 @@ class ArbolBusqueda {
     };
     return contar(this.raiz);
   }
+
+  minimo() {
+    let actual = this.raiz;
+    if (actual === null) return null;
+    while (actual.izquierdo !== null) actual = actual.izquierdo;
+    return actual.estacion;
+  }
+
+  maximo() {
+    let actual = this.raiz;
+    if (actual === null) return null;
+    while (actual.derecho !== null) actual = actual.derecho;
+    return actual.estacion;
+  }
+
+  rango(desde, hasta) {
+    const resultado = [];
+    const recorrer = (nodo) => {
+      if (nodo === null) return;
+      if (nodo.codigo > desde) recorrer(nodo.izquierdo);
+      if (nodo.codigo >= desde && nodo.codigo <= hasta) resultado.push(nodo.estacion);
+      if (nodo.codigo < hasta) recorrer(nodo.derecho);
+    };
+    if (desde <= hasta) recorrer(this.raiz);
+    return resultado;
+  }
 }
 
 module.exports = { NodoBinario, ArbolBusqueda };
