@@ -103,3 +103,17 @@ Nivel 7: [60, 52, 59, 70]  ← se descubre 59
 Niquía→San Javier por BFS: `10-20-30-35-40-56-58-59` (7 paradas, usando tranvía). El DFS siguiendo primero vecinos en orden encontró `10-20-30-35-40-45-50-60-65-56-58-59` (11 paradas); DFS encuentra un camino, no garantiza que sea mínimo.
 
 Santo Domingo→Poblado: `29-27-25-30-35-40-56-65-70` (8). Cerrando Estadio (56): `29-27-25-30-35-40-45-50-60-65-70` (10). Niquía→San Javier con 56 cerrada resulta inalcanzable. La ruta de La Estrella a Floresta tiene cinco paradas (`90-80-70-65-56-58`). También se manejan origen igual a destino (cero paradas), código inexistente y estaciones cerradas.
+
+## MiniReto 8 — Planificador integrado v0.2
+
+`node src/planificador.js 10 59` valida los dos códigos con `ArbolBusqueda`, consulta el grafo y presenta estaciones, líneas por tramo, número de paradas y transbordos. La ruta es Niquía—Bello—Caribe—Universidad—Hospital—Estadio—Floresta—San Javier: 7 paradas y cambios A→T en Hospital y T→B en Estadio. `--cerradas 56` vuelve a calcular: Santo Domingo→Poblado toma 10 paradas por A; Niquía→San Javier se informa inalcanzable. También se verifican código inexistente, cierre inválido y origen=destino.
+
+| Estructura | Uso | Complejidad principal |
+| --- | --- | --- |
+| Árbol general | Describe jerarquía red/líneas/estaciones/servicios | Recorrer O(n) |
+| BST | Validar códigos y traducirlos a estaciones | O(h), promedio O(log n), degenerado O(n) |
+| Grafo con lista | Modelar conexiones reales y alternativas | Explorar O(V+E) |
+| Cola | Mantener estaciones de BFS por descubrir | Encolar/desencolar O(1) amortizado |
+| Pila | Implementación iterativa de DFS | Apilar/desapilar O(1) amortizado |
+| Set | Evitar revisitas y aplicar cierres | Existencia O(1) promedio |
+| Map | Reconstruir ruta desde padres | Consulta O(1) promedio |

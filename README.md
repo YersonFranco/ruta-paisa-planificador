@@ -13,3 +13,12 @@ node src/indice.js
 ```
 
 El índice BST permite buscar por código, listar estaciones ordenadas, consultar mínimo/máximo y obtener rangos con poda de ramas que no pueden contener resultados.
+
+## Planificador v0.2
+
+```bash
+node src/planificador.js 10 59
+node src/planificador.js 29 70 --cerradas 56
+```
+
+El comando valida los códigos en el BST, calcula la ruta con BFS y presenta nombres, paradas, líneas y transbordos. `--cerradas` acepta una lista de códigos separados por coma; si no existe una ruta, informa la razón.
